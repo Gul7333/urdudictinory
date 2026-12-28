@@ -1,12 +1,11 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 
 
 export  function SearchBa() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
   const [allWords, setAllWords] = useState<string[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -18,10 +17,6 @@ export  function SearchBa() {
       .then((data) => setAllWords(data));
   }, []);
 
-  useEffect(() => {
-    const word = searchParams.get("word");
-    if (word) setQuery(word);
-  }, [searchParams]);
 
   useEffect(() => {
     if (!query.trim()) return setSuggestions([]);
@@ -92,9 +87,7 @@ export  function SearchBa() {
 // searchh bar is client side , and uses useSearchparams
 export default function SearchBar() {
   return (
-    <Suspense fallback={<div>Loading search...</div>}>
       <SearchBa  />
-    </Suspense>
   );
 }
 

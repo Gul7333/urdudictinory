@@ -4,7 +4,7 @@ export default function StaticSearchBar() {
       <form
         action={(formData) => {
           "use server";
-          const query = formData.get("query") as string;
+          // const query = formData.get("query") as string;
           // In real export builds, this should just redirect via client or static routing
         }}
         className="mt-5 flex flex-col items-center gap-2 px-6 relative"

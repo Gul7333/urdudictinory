@@ -194,6 +194,8 @@ export default function MainNav() {
       </header>
       <div>
         <SearchBar />
+        
+         {/* <SearchBarWrapper/> */}
       </div>
     </>
   );
