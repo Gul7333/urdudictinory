@@ -45,6 +45,8 @@ export  function SearchBa() {
 
 
   return (
+    
+
     <div className="mt-1 grid grid-cols-[75%_25%] items-center  relative px-2">
       <input
         type="search"

@@ -1,9 +1,10 @@
 // import { urduToRoman } from "@/constants/constant";
+import { type } from "os";
 import React from "react";
 
 function safeJsonParse<T>(
   value: string | any[] | null | undefined,
-  fallback: T
+  fallback: T,
 ): T {
   try {
     if (Array.isArray(value)) return value as T;
@@ -14,7 +15,15 @@ function safeJsonParse<T>(
   }
 }
 
-export default function FullCard({ item }: { item: JsonData }) {
+type props = {
+  item: JsonData;
+
+  nextWord: JsonData | null;
+
+  previousWord: JsonData | null;
+};
+
+export default function FullCard({ item, nextWord, previousWord }: props) {
   const details = item[4];
 
   const meaningtitles: string[] = safeJsonParse(details.meaningstitles, []);
@@ -25,17 +34,22 @@ export default function FullCard({ item }: { item: JsonData }) {
 
   return (
     <article className="font-urdu text-right leading-loose px-4 py-6">
-      <header>
-      <h1 className="text-3xl text-center font-bold">{`${item[1]} کے معنی ، مترادف ، اور مطلب | urdu word ${item[4].roman} meanings and details `} </h1>
+      <h1 className="text-3xl text-center font-bold">
+        {`${item[1]} کے معنی ، مترادف ، اور مطلب | urdu word ${item[4].roman} meanings and details `}{" "}
+      </h1>
       <p className="text-center text-gray-600 dark:text-gray-300">
         {item[1]} کے معنی ، تشریح، مترادف اور تفصیل
+
+        {item[3]}
       </p>
-      </header>
 
       <p className="text-center text-gray-600">{details.spelling}</p>
 
       <section aria-labelledby="description">
-        <h2 id="description" className="text-xl text-blue-700 dark:bg-blue-400 font-bold mt-6">
+        <h2
+          id="description"
+          className="text-xl text-blue-700 dark:bg-blue-400 font-bold mt-6"
+        >
           تفصیلات
         </h2>
         <p>{item[3]}</p>
@@ -44,7 +58,10 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {noun.length > 0 && (
         <section aria-labelledby="noun">
-          <h2 id="noun" className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="noun"
+            className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4"
+          >
             اسم
           </h2>
           <p className="text-red-700">{noun.join(", ")}</p>
@@ -53,10 +70,16 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {nountypes.length > 0 && (
         <section aria-labelledby="nountypes">
-          <h2 id="nountypes" className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="nountypes"
+            className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4"
+          >
             اقسام اسم
           </h2>
-          <ul className="list-disc pr-5 text-blue-600  dark:text-blue-500 text-right " dir="rtl">
+          <ul
+            className="list-disc pr-5 text-blue-600  dark:text-blue-500 text-right "
+            dir="rtl"
+          >
             {nountypes.map((type, idx) => (
               <li key={idx}>{type}</li>
             ))}
@@ -66,12 +89,17 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {meaningtitles.length > 0 && (
         <section aria-labelledby="meanings">
-          <h2 id="meanings" className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="meanings"
+            className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4"
+          >
             {item[1]} کے معنی
           </h2>
           {meaningtitles.map((title, idx) => (
             <div key={idx} className="mb-2">
-              <span className="text-red-600 dark:text-red-400 block font-semibold">{title}</span>
+              <span className="text-red-600 dark:text-red-400 block font-semibold">
+                {title}
+              </span>
               <p>{meaningdetails[idx]}</p>
             </div>
           ))}
@@ -94,7 +122,10 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {Array.isArray(details.compounds) && details.compounds.length > 0 && (
         <section aria-labelledby="compounds">
-          <h2 id="compounds" className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="compounds"
+            className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4"
+          >
             {item[1]} کے جملے اور مرکبات
           </h2>
           <p>{details.compounds.join(", ")}</p>
@@ -103,7 +134,11 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {details.english && (
         <section aria-labelledby="english">
-          <h2 dir="ltr" id="english" className="text-xl text-blue-700 dark:bg-blue-400 font-bold mt-4">
+          <h2
+            dir="ltr"
+            id="english"
+            className="text-xl text-blue-700 dark:bg-blue-400 font-bold mt-4"
+          >
             {`${item[1]} or ${item[4].roman} english Translation`}
           </h2>
           <p dir="ltr">{details.english}</p>
@@ -112,7 +147,10 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {Array.isArray(details.poetry) && details.poetry.length > 0 && (
         <section aria-labelledby="poetry">
-          <h2 id="poetry" className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="poetry"
+            className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4"
+          >
             شاعری
           </h2>
           <ul className="list-disc pr-5">
@@ -132,7 +170,10 @@ export default function FullCard({ item }: { item: JsonData }) {
 
       {Array.isArray(details.idioms) && details.idioms.length > 0 && (
         <section aria-labelledby="idioms">
-          <h2 id="idioms" className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4">
+          <h2
+            id="idioms"
+            className="text-xl text-blue-700 dark:text-blue-400 font-bold mt-4"
+          >
             محاورات
           </h2>
           <ul className="list-disc pr-5">
@@ -142,6 +183,41 @@ export default function FullCard({ item }: { item: JsonData }) {
           </ul>
         </section>
       )}
+      <section aria-labelledby="Next and Previous word" >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            // width: 400,
+          }}
+        >
+          {previousWord && (
+            <a
+              href={`/word/${encodeURIComponent(previousWord?.[1])}`}
+              style={{
+                padding: "10px 20px",
+                backgroundColor: "#C8BBAA",
+                borderRadius: 12,
+              }}
+            >
+              {previousWord[1]}
+            </a>
+          )}
+          {nextWord && (
+            <a
+              href={`/word/${encodeURIComponent(nextWord?.[1])}`}
+              style={{
+                padding: "10px 20px",
+                backgroundColor: "#C8BBAA",
+                borderRadius: 12,
+              }}
+            >
+              {nextWord[1]}
+            </a>
+          )}
+        </div>
+      </section>
     </article>
   );
 }

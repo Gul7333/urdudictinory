@@ -1,8 +1,6 @@
 "use client"
 // components/ContactForm.tsx
 import { useState } from 'react';
-import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
-import { Metadata } from 'next';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -71,9 +69,9 @@ export default function ContactForm() {
     <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white" dir='ltr'>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <div className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
             Contact Us
-          </h1>
+          </div>
           <p className="mt-4 text-xl text-gray-600">
             Have questions? We'd love to hear from you.
           </p>
@@ -81,7 +79,7 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Get in touch</h2>
+            <p className="text-2xl font-bold text-gray-900 mb-6">Get in touch</p>
             
             
         

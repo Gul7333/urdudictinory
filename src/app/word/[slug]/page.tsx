@@ -9,10 +9,11 @@ interface PageProps {
 }
 // export const revalidate = 60
 export function generateStaticParams() {
-  const slugs = dictionaryData // Limit to first 1000 entries for performance
+  const slugs = dictionaryData
+    .slice(0, 500) // Limit to first 1000 entries for performance
     .filter((item) => item && item[1]) // Filter out null/undefined and missing index
     .map((item) => ({
-      slug: item[1],
+      slug: encodeURIComponent(item[1]),
     }));
   return slugs;
 }
@@ -44,11 +45,11 @@ export async function generateMetadata({
   }
 
   // Bilingual titles/descriptions
-  const urduTitle = `${match[1]}  کے معنی، تعریف اور استعمال | ${match[4].roman} urdu meanings & Translation`;
+  const urduTitle = `${match[1]}  کے معنی، تعریف اور استعمال | ${match[4].roman} urdu word meanings`;
   const englishTitle = `${match[4].roman} urdu Meaning, Definition & Usage`;
 
   const urduDescription = ` '${match[1]}' کے معنی ، مطلب ، مترادف  اور استعمال  ۔`;
-  const englishDescription = `Learn the meaning, definition, synonym and usage of '${match[1]}' in Urdu. Explore details on UrduZaban.pk.`;
+  const englishDescription = `Learn the meaning, definition, synonym and usage of '${match[1]}' in Urdu.`;
 
   return {
     title: `${urduTitle}`, // Dual-language title
@@ -90,8 +91,12 @@ export default async function WordPage({ params }: PageProps) {
   // Find index of the current word
   const currentIndex = dictionaryData.findIndex((item) => item[1] === word);
   // Get previous and next items safely
-  // const previousWord = currentIndex > 0 ? dictionaryData[currentIndex - 1] : null;
-  // const nextWord = currentIndex < dictionaryData.length - 1 ? dictionaryData[currentIndex + 1] : null;
+  const previousWord =
+    currentIndex > 0 ? dictionaryData[currentIndex - 1] : null;
+  const nextWord =
+    currentIndex < dictionaryData.length - 1
+      ? dictionaryData[currentIndex + 1]
+      : null;
   const endword = currentIndex + 4;
   //find next 3 words
   const nextthreewords = dictionaryData.slice(currentIndex + 1, endword);
@@ -99,9 +104,11 @@ export default async function WordPage({ params }: PageProps) {
 
   return (
     <>
-      <FullCard item={match} />
+      <FullCard item={match} nextWord={nextWord} previousWord={previousWord} />
 
       <section className="text-center py-6">
+       
+        
         {/* Related Alphabet List */}
         <div className="flex flex-col justify-between gap-2.5">
           <a
@@ -110,10 +117,10 @@ export default async function WordPage({ params }: PageProps) {
           >
             {match[1][0]} سے شروع ہونے والے الفاظ کی فہرست
           </a>
-          <ShareButton />
         </div>
-        {/* Interlinking: Previous and Next Words */}
+
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          some related words
           {nextthreewords.map((wordItem) => (
             <a
               key={wordItem[1]}
@@ -124,21 +131,22 @@ export default async function WordPage({ params }: PageProps) {
         border border-gray-100
       "
             >
-              <div className="text-2xl font-semibold text-gray-800">
-                {wordItem[1]}
-              </div>
+              {wordItem[1]}
+
               <div className="text-gray-500 text-lg mt-1">
-                {
-                
-                wordItem[4].roman
-                }
+                {wordItem[4].roman}
               </div>
             </a>
           ))}
         </div>
-
-                <CommentsSection/>
-
+        <div
+          style={{
+            padding: "20px 10px",
+          }}
+        >
+          <ShareButton />
+        </div>
+        <CommentsSection />
       </section>
     </>
   );
