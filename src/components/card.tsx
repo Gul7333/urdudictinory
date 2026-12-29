@@ -31,19 +31,23 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
   const noun: string[] = safeJsonParse(details.noun, []);
   const nountypes: string[] = safeJsonParse(details.nountypes, []);
   // const roman: string[] = safeJsonParse(details.roman, []);
+  const english: string[] = safeJsonParse(details.english, []);
+  const origin: string[] = safeJsonParse(details.origin, []);
 
   return (
     <article className="font-urdu text-right leading-loose px-4 py-6">
       <h1 className="text-3xl text-center font-bold">
-        {`${item[1]} کے معنی ، مترادف ، اور مطلب | urdu word ${item[4].roman} meanings and details `}{" "}
+        {`${item[1]} کے معنی ، مترادف ، اور مطلب | urdu word ${item[4].roman} meanings `}
       </h1>
       <p className="text-center text-gray-600 dark:text-gray-300">
         {item[1]} کے معنی ، تشریح، مترادف اور تفصیل
-
         {item[3]}
       </p>
 
-      <p className="text-center text-gray-600">{details.spelling}</p>
+      <p className="text-center text-gray-600">{`
+        ${item[1]} لفظ  بولنے کا صحیح طریقہ 
+        ${details.spelling}
+        `}</p>
 
       <section aria-labelledby="description">
         <h2
@@ -53,7 +57,22 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
           تفصیلات
         </h2>
         <p>{item[3]}</p>
-        <p className="text-sm text-gray-600">{details.origin}</p>
+      </section>
+
+      <section aria-labelledby="origin-of-word">
+        <h2           className="text-xl text-blue-700 dark:bg-blue-400 font-bold mt-6"
+ >
+          {`
+            ${item[1]} کا لفظ کہاں سے نکلا ہے
+            `}
+        </h2>
+
+        {origin.map((item) => (
+          <li  key={item}>
+            {item}
+
+          </li>
+        ))}
       </section>
 
       {noun.length > 0 && (
@@ -62,7 +81,7 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
             id="noun"
             className="text-xl text-blue-700  dark:text-blue-400 font-bold mt-4"
           >
-            اسم
+            {item[1]} کونسا اسم ہے
           </h2>
           <p className="text-red-700">{noun.join(", ")}</p>
         </section>
@@ -128,7 +147,21 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
           >
             {item[1]} کے جملے اور مرکبات
           </h2>
-          <p>{details.compounds.join(", ")}</p>
+          {details.compounds.map((word: string) => (
+            <a
+              style={{
+                display: "block",
+                color: "blueviolet",
+                fontSize: "1.1rem",
+              }}
+              key={word}
+              href={`/word/${encodeURIComponent(word)}`}
+            >
+              {word}
+            </a>
+          ))}
+
+          {/* <p>{details.compounds.join(", ")}</p> */}
         </section>
       )}
 
@@ -141,7 +174,7 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
           >
             {`${item[1]} or ${item[4].roman} english Translation`}
           </h2>
-          <p dir="ltr">{details.english}</p>
+          <p dir="ltr">{english.join(", ")}</p>
         </section>
       )}
 
@@ -183,7 +216,7 @@ export default function FullCard({ item, nextWord, previousWord }: props) {
           </ul>
         </section>
       )}
-      <section aria-labelledby="Next and Previous word" >
+      <section aria-labelledby="Next and Previous word">
         <div
           style={{
             display: "flex",

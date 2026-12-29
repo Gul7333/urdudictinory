@@ -63,6 +63,9 @@ export  function SearchBa() {
               onMouseDown={ () =>  {
                 openSuggestion(suggestion)
             }}
+               onClick={ () =>  {
+                openSuggestion(suggestion)
+            }}
               className="p-2 hover:bg-gray-100 cursor-pointer text-right font-urdu"
             >
               {suggestion}

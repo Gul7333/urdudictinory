@@ -9,10 +9,10 @@ interface PageProps {
 }
 // export const revalidate = 60
 export function generateStaticParams() {
-  const slugs = dictionaryData // Limit to first 1000 entries for performance
+  const slugs = dictionaryData.slice(0,500) // Limit to first 1000 entries for performance
     .filter((item) => item && item[1]) // Filter out null/undefined and missing index
     .map((item) => ({
-      slug: item[1],
+      slug: encodeURIComponent(item[1]),
     }));
   return slugs;
 }

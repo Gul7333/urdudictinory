@@ -11,7 +11,8 @@ interface JsonDataItem {
     compounds: string[],
     poetry: string[],
     idioms: string[],
-    alternative: string[]
+    alternative: string[],
+    dailysaying: string
 
   }
  type JsonData = [
